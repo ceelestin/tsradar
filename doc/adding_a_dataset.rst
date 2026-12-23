@@ -108,6 +108,6 @@ Testing
    $ benchopt run . -d "<Name>[debug=True]" -s Naive -n 1
 
 The ``Naive`` baseline must run on every dataset, and ``SeasonalNaive`` on
-forecasting ones: they give the floor of the task. If the download is blocked
-or too slow on CI runners, add the dataset to ``_CI_FLAKY_DATASETS`` in
-``test_config.py``, and say so in the PR.
+forecasting and anomaly detection ones: they give the floor of the task. If
+the download is blocked or too slow on CI runners, add the dataset to
+``_CI_FLAKY_DATASETS`` in ``test_config.py``, and say so in the PR.
