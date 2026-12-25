@@ -1,5 +1,6 @@
 """Shared download helpers:
 - for the TSB-UAD public dataset bundle.
+- for the univariate part of TSB-AD.
 - for MITDB
 
 """
@@ -125,6 +126,44 @@ def load_data_tsb_uad(path, records_ids, train_ratio, number):
         y_test.append(data[split:, 1].astype(np.int32))
 
     return X_train, X_test, y_test
+
+
+_TSB_AD_URL = "https://www.thedatum.org/datasets/TSB-AD-U.zip"
+_TSB_AD_SHA256 = "0c47020d3423723c70773736dbd800369f2b487328becbf339450d1ae5020961"
+# The official evaluation list (350 of the 870 series), at a fixed commit.
+_TSB_AD_EVAL_URL = (
+    "https://raw.githubusercontent.com/TheDatumOrg/TSB-AD/"
+    "2d7471eb05d94061bdb5ffbbc38741201124e9e9/"
+    "Datasets/File_List/TSB-AD-U-Eva.csv"
+)
+_TSB_AD_EVAL_SHA256 = "6f4e1d4ddbde195f9687f2c5a951b51faff54dda4b658d85f0c07e3e2879615a"
+
+
+def fetch_tsb_ad() -> tuple[Path, list[str]]:
+    """Return the folder of TSB-AD-U's ``.csv`` files, and the names of the
+    files in its evaluation list, sorted.
+
+    Both are downloaded once into ``benchopt.config.get_data_path("TSB-AD")``.
+    """
+    cache_root = Path(config.get_data_path(key="TSB-AD"))
+    cache_root.mkdir(parents=True, exist_ok=True)
+
+    registry = pooch.create(
+        path=cache_root,
+        base_url="https://www.thedatum.org/datasets/",
+        registry={
+            "TSB-AD-U.zip": f"sha256:{_TSB_AD_SHA256}",
+            "TSB-AD-U-Eva.csv": f"sha256:{_TSB_AD_EVAL_SHA256}",
+        },
+        urls={"TSB-AD-U.zip": _TSB_AD_URL, "TSB-AD-U-Eva.csv": _TSB_AD_EVAL_URL},
+    )
+    registry.fetch(
+        "TSB-AD-U.zip",
+        processor=pooch.Unzip(extract_dir="."),
+        progressbar=True,
+    )
+    files = pd.read_csv(registry.fetch("TSB-AD-U-Eva.csv"))["file_name"]
+    return cache_root / "TSB-AD-U", sorted(files)
 
 
 def fetch_mitdb() -> Path:
