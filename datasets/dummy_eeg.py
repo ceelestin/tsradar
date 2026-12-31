@@ -15,6 +15,14 @@ SFREQ = 200.0
 
 
 class Dataset(BaseDataset):
+    """Synthetic EEG classification dataset.
+
+    Parameters
+    ----------
+    debug : bool
+        Ignored, the dataset is already tiny.
+    """
+
     name = "Dummy-EEG"
     tags = ["EEG", "dummy"]
     # Read by the solvers' skip without loading the data.

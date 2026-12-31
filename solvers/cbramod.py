@@ -23,7 +23,15 @@ CBRAMOD_SFREQ = 200
 
 
 class Solver(BaseTSFMSolver):
-    """CBraMod frozen encoder with a linear probe."""
+    """CBraMod frozen encoder with a linear probe.
+
+    Parameters
+    ----------
+    checkpoint : str
+        Hugging Face repository of the weights.
+    batch_size : int
+        Number of windows per forward pass.
+    """
 
     name = "CBraMod"
     tags = ["EEG"]

@@ -23,7 +23,18 @@ from benchmark_utils.series import fill_missing
 
 
 class Solver(LinearProbeHead, BaseTSFMSolver):
-    """Mantis time series classification solver."""
+    """Mantis time series classification solver.
+
+    Parameters
+    ----------
+    checkpoint : str
+        Hugging Face repository of the weights. Mantis V2 if its name contains
+        ``"MantisV2"``, V1 otherwise.
+    batch_size : int
+        Number of series per forward pass.
+    interpolate_to : int
+        Length the series are interpolated to, a multiple of 32.
+    """
 
     name = "Mantis"
 

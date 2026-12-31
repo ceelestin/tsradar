@@ -36,6 +36,8 @@ class Dataset(BaseDataset):
     """
 
     name = "P2S"
+    # Read by the solvers' skip without loading the data.
+    task = "classification"
 
     requirements = ["pip::huggingface_hub", "fsspec"]
 

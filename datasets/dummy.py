@@ -19,6 +19,16 @@ from benchopt import BaseDataset
 
 
 class Dataset(BaseDataset):
+    """Synthetic multivariate classification dataset.
+
+    Parameters
+    ----------
+    random_state : int
+        Seed of the generated series.
+    debug : bool
+        Ignored, the dataset is already tiny.
+    """
+
     name = "Dummy-Classification"
     tags = ["dummy"]
     # Read by the solvers' skip without loading the data.

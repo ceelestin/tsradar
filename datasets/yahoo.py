@@ -5,6 +5,20 @@ from benchmark_utils.metrics import AD_METRICS
 
 
 class Dataset(BaseDataset):
+    """YAHOO anomaly detection dataset (TSB-UAD).
+
+    Parameters
+    ----------
+    record_ids : list of str or "all"
+        Which recordings to include.
+    debug : bool
+        If True, keep only the first 100 steps of each portion.
+    train_ratio : float
+        Fraction of each recording used as the training portion.
+    number : int
+        Maximum number of recordings to load (-1 = all).
+    """
+
     name = "YAHOO"
     # Read by the solvers' skip without loading the data.
     task = "anomaly_detection"

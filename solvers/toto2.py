@@ -24,7 +24,23 @@ from benchmark_utils.base_solver import (
 
 
 class Solver(LinearProbeHead, BaseTSFMSolver):
-    """Datadog Toto-2.0 zero-shot solver."""
+    """Datadog Toto-2.0 zero-shot solver.
+
+    Parameters
+    ----------
+    checkpoint : str
+        Hugging Face repository of the weights.
+    context_length : int or None
+        Number of past steps the model reads. ``None`` reads them all.
+    decode_block_size : int or None
+        Number of steps forecast at a time, a multiple of ``patch_size``.
+        ``None`` forecasts the whole horizon in one pass.
+    patch_size : int
+        Patch size of the checkpoint, used to pad the context.
+    layer : None
+        Classification only: layer the embeddings come from. ``None`` uses the
+        final output. Other values do not work for now.
+    """
 
     name = "Toto-2.0"
 

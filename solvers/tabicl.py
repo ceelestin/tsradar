@@ -15,12 +15,17 @@ from benchmark_utils.tabular_fm import TabularFMSolver
 
 
 class Solver(TabularFMSolver):
-    """TabICL-v2 in-context learning solver."""
+    """TabICL-v2 in-context learning solver.
+
+    Parameters
+    ----------
+    version : str
+        Checkpoint release, for both the classifier and the regressor.
+    """
 
     name = "TabICL-v2"
 
     parameters = {
-        # Checkpoint release, for both the classifier and the regressor.
         "version": ["v2-20260212"],
     }
 

@@ -163,6 +163,15 @@ class TabularFMSolver(BaseTSFMSolver):
 
     A model without native quantiles sets ``supported_tasks`` to
     classification only.
+
+    Parameters
+    ----------
+    n_estimators : int
+        Size of the model's internal ensemble.
+    max_context_length : int
+        Forecasting only: maximum number of past steps used per series.
+    inference_batch_size : int
+        Forecasting only: maximum number of windows forecast per call.
     """
 
     # tabicl provides the forecasting pipeline, for all tabular models.

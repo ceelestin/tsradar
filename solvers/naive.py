@@ -84,7 +84,14 @@ class _NoEventPredictor(BaseTSFMAdapter):
 
 
 class Solver(BaseSolver):
-    """Naive baseline — no model required, supports all tasks."""
+    """Naive baseline — no model required, supports all tasks.
+
+    Parameters
+    ----------
+    seasonality : int
+        Forecasting only: number of past steps to repeat. ``1`` repeats the
+        last value.
+    """
 
     name = "Naive"
     tags = ["baseline"]

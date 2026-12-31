@@ -50,7 +50,17 @@ class _EEGNetClassifier(BaseTSFMAdapter):
 
 
 class Solver(BaseSolver):
-    """EEGNet trained from scratch."""
+    """EEGNet trained from scratch.
+
+    Parameters
+    ----------
+    n_epochs : int
+        Number of training epochs.
+    batch_size : int
+        Number of windows per batch, for training and prediction.
+    lr : float
+        Learning rate of Adam.
+    """
 
     name = "EEGNet"
     tags = ["EEG", "baseline"]

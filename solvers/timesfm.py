@@ -43,6 +43,14 @@ from benchmark_utils.series import fill_missing
 
 
 class Solver(BaseTSFMSolver):
+    """TimesFM zero-shot solver.
+
+    Parameters
+    ----------
+    version : {"2.5", "3.0"}
+        Version of the model.
+    """
+
     name = "TimesFM"
     requirements = ["pip::timesfm[torch]>=3", "pip::einops"]
 
@@ -88,9 +96,7 @@ class Solver(BaseTSFMSolver):
             case _:
                 raise ValueError(f"Unsupported TimesFM version {self.version!r}")
 
-    def time_embed_batch(
-        self, inputs: list[torch.Tensor]
-    ) -> list[torch.Tensor]:
+    def time_embed_batch(self, inputs: list[torch.Tensor]) -> list[torch.Tensor]:
         """One (patches, C * D) array per (T, C) input."""
         # The transformer output is caught during a one-patch decode, whose
         # first forward pass covers the context patches.

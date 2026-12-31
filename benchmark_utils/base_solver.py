@@ -288,6 +288,19 @@ class LinearProbeHead:
 
     A solver inherits them with ``class Solver(LinearProbeHead,
     BaseTSFMSolver)``, and overrides the ones it changes.
+
+    Parameters
+    ----------
+    classifier : {"log_reg", "ridge_clf", "random_forest"}
+        Classifier: logistic regression, ridge classifier or random forest.
+    penalty : str
+        Penalty of the logistic regression. Only ``"l2"`` works for now.
+    C : float
+        Inverse of the regularization strength of the logistic regression.
+    alpha : float
+        Regularization strength of the ridge classifier.
+    n_estimators : int
+        Number of trees of the random forest.
     """
 
     parameters = {

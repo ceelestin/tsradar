@@ -111,7 +111,18 @@ class _TimeeAdapter(BaseTSFMAdapter):
 
 
 class Solver(BaseTSFMSolver):
-    """TimEE in-context learning solver."""
+    """TimEE in-context learning solver.
+
+    Parameters
+    ----------
+    checkpoint : str
+        Hugging Face repository of the weights. The multivariate classifier is
+        used if its name contains ``"multivariate"``.
+    use_ensemble : bool
+        If True, average the predictions over 4 versions of the series
+        (resampled to 256 or 512 steps, raw or differenced). If False, use the
+        series as they are.
+    """
 
     name = "TimEE"
     requirements = ["pip::timee-ts>=0.1.1"]

@@ -33,6 +33,9 @@ class Solver(BaseTSFMSolver):
     ----------
     model_size : str
         Family size in millions of parameters: "5", "28", "123", "209".
+    inference_batch_size : int
+        Maximum number of windows per forward pass. Long windows use smaller
+        batches to fit in memory.
     """
 
     name = "Timestral"
